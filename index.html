@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<!-- ============================================================
+     STUDENTS CORNER – Website (plain HTML + CSS + a little JS)
+     100% free: no paid tools, no build step, no login.
+     HOW TO EDIT: open this file in Notepad / VS Code, change text,
+     save, and upload again to GitHub. Each section is marked below.
+     ============================================================ -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students Corner – e-Sevai Centre, CSC & Stationery | Rajapalayam</title>
+<meta name="description" content="Students Corner, Rajapalayam – Government approved e-Sevai centre and CSC. Certificates, Aadhaar, ration card, EB bill payment, money transfer, ticket booking, xerox and stationery.">
+
+<!-- Free Google Fonts: Tamil + English -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- COLOURS (change here to restyle the whole site) ---------- */
+:root{
+  --yellow:#ffd23f;   /* signboard yellow */
+  --green:#0b6e4f;    /* e-Sevai green    */
+  --red:#c8102e;      /* board red        */
+  --navy:#1b2a6b;     /* CSC blue         */
+  --saffron:#ff8a00;  /* Digital India    */
+  --ink:#1d1d1f; --muted:#5b5b66; --bg:#fffdf5; --card:#ffffff; --line:#eee6c8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins','Noto Sans Tamil',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+body.ta{font-family:'Noto Sans Tamil','Poppins',sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1150px;margin:0 auto;padding:0 18px}
+
+/* ---------- TOP BAR / HEADER ---------- */
+.topbar{background:var(--green);color:#fff;font-size:.85rem;text-align:center;padding:6px 10px}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:3px solid var(--yellow);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--yellow);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:1.1rem;border:2px solid var(--red)}
+.brand b{display:block;font-size:1.15rem;color:var(--red);line-height:1.1}
+.brand small{color:var(--green);font-weight:600;font-size:.75rem}
+.menu{display:flex;gap:18px;font-weight:600;font-size:.92rem}
+.menu a:hover{color:var(--red)}
+.actions{display:flex;gap:8px;align-items:center}
+.lang{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:30px;padding:6px 12px;font-weight:700;cursor:pointer;font-family:inherit}
+.lang:hover{background:var(--green);color:#fff}
+@media(max-width:860px){.menu{display:none}}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:40px;font-weight:700;font-size:.95rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-call{background:var(--red);color:#fff}
+.btn-wa{background:#25d366;color:#fff}
+.btn-map{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(135deg,#fff7d1 0%,#fffdf5 55%,#e7f5ee 100%);padding:46px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.badge{display:inline-block;background:var(--green);color:#fff;padding:5px 14px;border-radius:30px;font-size:.8rem;font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;color:var(--red);font-weight:800}
+.hero h2{font-size:clamp(1rem,2.4vw,1.3rem);color:var(--green);margin:10px 0 14px;font-weight:600}
+.hero p{color:var(--muted);max-width:560px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:.82rem;font-weight:600}
+.hero-img{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);border:6px solid #fff;transform:rotate(1.5deg)}
+.hero-img img{aspect-ratio:4/4.4;object-fit:cover;width:100%}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-img{max-width:420px;margin:0 auto}}
+
+/* ---------- TRUST STRIP ---------- */
+.trust{background:var(--navy);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px}
+.trust div{text-align:center}
+.trust b{display:block;font-size:1.05rem;color:var(--yellow)}
+.trust span{font-size:.8rem;opacity:.9}
+@media(max-width:700px){.trust .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- SECTIONS ---------- */
+section{padding:56px 0}
+.title{text-align:center;margin-bottom:30px}
+.title h3{font-size:clamp(1.5rem,3.5vw,2.1rem);color:var(--navy);font-weight:800}
+.title p{color:var(--muted)}
+.title .bar{width:70px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--saffron),var(--yellow),var(--green));margin:10px auto 0}
+
+/* ---------- SERVICES ---------- */
+.search{display:block;max-width:480px;margin:0 auto 26px;width:100%;padding:13px 18px;border-radius:40px;border:2px solid var(--line);font-size:1rem;font-family:inherit;outline:none}
+.search:focus{border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.04);border-top:5px solid var(--c,var(--green))}
+.card h4{display:flex;align-items:center;gap:10px;font-size:1.08rem;margin-bottom:10px;color:var(--c,var(--green))}
+.card h4 .ic{font-size:1.5rem;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff8dc;flex:none}
+.card ul{list-style:none}
+.card li{padding:5px 0 5px 24px;position:relative;border-bottom:1px dashed #f0ead2;font-size:.93rem}
+.card li:last-child{border-bottom:none}
+.card li::before{content:"✔";position:absolute;left:0;color:var(--c,var(--green));font-weight:800}
+.card li.hide{display:none}
+.card.hide{display:none}
+.az{margin-top:24px;text-align:center;background:var(--yellow);border-radius:16px;padding:18px;font-weight:700;color:var(--red);font-size:1.05rem}
+
+/* ---------- WHY US ---------- */
+.why{background:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why-grid div{text-align:center;padding:20px 12px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.why-grid .e{font-size:2rem}
+.why-grid b{display:block;margin:6px 0 2px;color:var(--navy)}
+.why-grid span{font-size:.86rem;color:var(--muted)}
+@media(max-width:800px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- GALLERY ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery figure{border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;background:#eee}
+.gallery img{width:100%;height:230px;object-fit:cover;transition:transform .3s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-size:.8rem;padding:18px 10px 8px}
+@media(max-width:800px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:170px}}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:90vh;border-radius:10px}
+
+/* ---------- ABOUT / IDs ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.about-grid img{border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.15)}
+.idbox{background:#fff;border-radius:18px;border:1px solid var(--line);padding:22px}
+.idbox table{width:100%;border-collapse:collapse;margin-top:10px}
+.idbox td{padding:9px 6px;border-bottom:1px solid #f1ecd8;font-size:.93rem;vertical-align:top}
+.idbox td:first-child{color:var(--muted);width:45%}
+.idbox td:last-child{font-weight:700}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- CONTACT ---------- */
+.contact{background:linear-gradient(135deg,var(--green),#0a5a41);color:#fff}
+.contact .title h3{color:#fff}.contact .title p{color:#dff3ea}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.info{background:rgba(255,255,255,.1);border-radius:18px;padding:24px}
+.info .row{display:flex;gap:12px;margin-bottom:18px}
+.info .row .e{font-size:1.4rem}
+.info b{display:block;color:var(--yellow)}
+.info .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.map{border-radius:18px;overflow:hidden;min-height:340px;border:4px solid rgba(255,255,255,.25)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
+
+/* ---------- FOOTER ---------- */
+footer{background:#111;color:#bbb;text-align:center;padding:22px 10px;font-size:.85rem}
+footer b{color:var(--yellow)}
+
+/* ---------- FLOATING BUTTONS (mobile friendly) ---------- */
+.float{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:60}
+.float a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.float a svg{width:28px;height:28px;fill:#fff}
+.f-wa{background:#25d366}.f-call{background:var(--red)}
+</style>
+</head>
+
+<body class="ta">
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar" data-en="Government approved e-Sevai Centre • CSC • Xerox & Stationery — Rajapalayam" data-ta="அரசு அங்கீகாரம் பெற்ற இ-சேவை மையம் • பொது சேவை மையம் (CSC) • ஜெராக்ஸ் & ஸ்டேஷனரி — இராஜபாளையம்"></div>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <div class="logo">SC</div>
+      <div><b>Students Corner</b><small data-en="e-Sevai • CSC • Stationery" data-ta="இ-சேவை • CSC • ஸ்டேஷனரி"></small></div>
+    </a>
+    <nav class="menu">
+      <a href="#services" data-en="Services" data-ta="சேவைகள்"></a>
+      <a href="#gallery" data-en="Photos" data-ta="புகைப்படங்கள்"></a>
+      <a href="#about" data-en="About" data-ta="எங்களைப் பற்றி"></a>
+      <a href="#contact" data-en="Contact" data-ta="தொடர்பு"></a>
+    </nav>
+    <div class="actions">
+      <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge" data-en="✔ Govt. Approved e-Sevai Centre & CSC" data-ta="✔ அரசு அங்கீகாரம் பெற்ற இ-சேவை மையம் & CSC"></span>
+      <h1 data-en="Students Corner" data-ta="ஸ்டூடண்ட்ஸ் கார்னர்"></h1>
+      <h2 data-en="All online & government services under one roof — Stationery, Xerox, CSC and e-Sevai" data-ta="எல்லா ஆன்லைன் & அரசு சேவைகளும் ஒரே இடத்தில் — ஸ்டேஷனரி, ஜெராக்ஸ், CSC மற்றும் இ-சேவை"></h2>
+      <p data-en="Certificates, Aadhaar, ration card, EB bill payment, money transfer, bus/train/flight tickets, recharges, PAN, passport, GST and much more. Friendly help, quick service, fair charges." data-ta="சான்றிதழ்கள், ஆதார், ரேஷன் கார்டு, மின் கட்டணம், பணப் பரிமாற்றம், பஸ்/ரயில்/விமான டிக்கெட், ரீசார்ஜ், பான், பாஸ்போர்ட், GST மற்றும் பல சேவைகள். அன்பான உதவி, விரைவான சேவை, நியாயமான கட்டணம்."></p>
+      <div class="cta">
+        <a class="btn btn-call" href="tel:+919363488774"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span data-en="Call 93634 88774" data-ta="அழைக்க 93634 88774"></span></a>
+        <a class="btn btn-wa" href="https://wa.me/919363488774?text=Hello%20Students%20Corner" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+        <a class="btn btn-map" href="#contact"><span data-en="📍 Directions" data-ta="📍 வழி காட்டு"></span></a>
+      </div>
+      <div class="chips">
+        <span class="chip">📄 e-Sevai</span><span class="chip">🏛️ CSC</span><span class="chip">⚡ EB Bill</span>
+        <span class="chip">💸 Money Transfer</span><span class="chip">🚆 IRCTC</span><span class="chip">🖨️ Xerox</span><span class="chip">✏️ Stationery</span>
+      </div>
+    </div>
+    <div class="hero-img"><img src="images/shop-front.jpg" alt="Students Corner shop front, Rajapalayam"></div>
+  </div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<div class="trust">
+  <div class="wrap">
+    <div><b>TNeGA</b><span data-en="Tamil Nadu e-Governance e-Sevai" data-ta="தமிழ்நாடு மின் ஆளுமை இ-சேவை"></span></div>
+    <div><b>CSC</b><span data-en="Common Services Centre (Digital India)" data-ta="பொது சேவை மையம் (டிஜிட்டல் இந்தியா)"></span></div>
+    <div><b>50+</b><span data-en="Online services" data-ta="ஆன்லைன் சேவைகள்"></span></div>
+    <div><b>A–Z</b><span data-en="Services under one roof" data-ta="சேவைகள் ஒரே இடத்தில்"></span></div>
+  </div>
+</div>
+
+<!-- ================= SERVICES =================
+     TO ADD A SERVICE: copy one <li ...></li> line inside a card and change both texts.
+     data-en = English text, data-ta = Tamil text. -->
+<section id="services">
+  <div class="wrap">
+    <div class="title">
+      <h3 data-en="Our Services" data-ta="எங்கள் சேவைகள்"></h3>
+      <p data-en="Type to search any service" data-ta="எந்த சேவையையும் தேட டைப் செய்யவும்"></p>
+      <div class="bar"></div>
+    </div>
+    <input class="search" id="search" type="search" placeholder="🔍 Search: Aadhaar, EB bill, ticket…">
+
+    <div class="grid" id="grid">
+
+      <!-- 1. Certificates -->
+      <div class="card" style="--c:var(--red)">
+        <h4><span class="ic">📜</span><span data-en="Revenue Certificates (e-Sevai)" data-ta="வருவாய் சான்றிதழ்கள் (இ-சேவை)"></span></h4>
+        <ul>
+          <li data-en="Community (Caste) Certificate" data-ta="சாதிச் சான்றிதழ்"></li>
+          <li data-en="Income Certificate" data-ta="வருமானச் சான்றிதழ்"></li>
+          <li data-en="Nativity / Residence Certificate" data-ta="இருப்பிடச் சான்றிதழ்"></li>
+          <li data-en="First Graduate Certificate" data-ta="முதல் பட்டதாரி சான்றிதழ்"></li>
+          <li data-en="Birth / Death Certificate" data-ta="பிறப்பு / இறப்பு சான்றிதழ்"></li>
+          <li data-en="OBC Certificate" data-ta="OBC சான்றிதழ்"></li>
+          <li data-en="Small / Marginal Farmer Certificate" data-ta="சிறு / குறு விவசாய சான்றிதழ்"></li>
+          <li data-en="Uzhavar (Farmer) Card" data-ta="உழவர் அட்டை"></li>
+          <li data-en="Welfare Board Certificate" data-ta="நலவாரிய சான்றிதழ்"></li>
+        </ul>
+      </div>
+
+      <!-- 2. Land -->
+      <div class="card" style="--c:#8a5a00">
+        <h4><span class="ic">🏡</span><span data-en="Land & Property" data-ta="நிலம் & சொத்து"></span></h4>
+        <ul>
+          <li data-en="Patta / Chitta" data-ta="பட்டா / சிட்டா"></li>
+          <li data-en="Encumbrance Certificate (EC)" data-ta="வில்லங்கச் சான்று (EC)"></li>
+          <li data-en="Patta transfer application" data-ta="பட்டா மாறுதல் விண்ணப்பம்"></li>
+        </ul>
+      </div>
+
+      <!-- 3. Aadhaar & ID -->
+      <div class="card" style="--c:var(--navy)">
+        <h4><span class="ic">🪪</span><span data-en="Aadhaar, Voter ID, PAN & Passport" data-ta="ஆதார், வாக்காளர் அட்டை, பான் & பாஸ்போர்ட்"></span></h4>
+        <ul>
+          <li data-en="Aadhaar card print" data-ta="ஆதார் கார்டு பிரிண்ட்"></li>
+          <li data-en="Aadhaar address change" data-ta="ஆதார் முகவரி மாற்றம்"></li>
+          <li data-en="Aadhaar name correction" data-ta="ஆதார் பெயர் திருத்தம்"></li>
+          <li data-en="Aadhaar date of birth correction" data-ta="ஆதார் பிறந்த தேதி திருத்தம்"></li>
+          <li data-en="Voter ID registration / correction" data-ta="வாக்காளர் அட்டை பதிவு / திருத்தம்"></li>
+          <li data-en="PAN card services (new / correction)" data-ta="பான் கார்டு சேவைகள் (புதிய / திருத்தம்)"></li>
+          <li data-en="Passport services" data-ta="பாஸ்போர்ட் சேவைகள்"></li>
+        </ul>
+      </div>
+
+      <!-- 4. Ration card -->
+      <div class="card" style="--c:var(--green)">
+        <h4><span class="ic">🍚</span><span data-en="Family (Ration) Card Services" data-ta="குடும்ப அட்டை (ரேஷன்) சேவைகள்"></span></h4>
+        <ul>
+          <li data-en="Apply for new smart card" data-ta="புதிய ஸ்மார்ட் கார்டு பெற"></li>
+          <li data-en="Address change" data-ta="முகவரி மாற்றம் செய்ய"></li>
+          <li data-en="Add family member" data-ta="உறுப்பினர் சேர்த்தல்"></li>
+          <li data-en="Remove family member" data-ta="உறுப்பினர் நீக்கம் செய்தல்"></li>
+          <li data-en="Smart card print" data-ta="ஸ்மார்ட் கார்டு பிரிண்ட்"></li>
+        </ul>
+      </div>
+
+      <!-- 5. Bills & recharge -->
+      <div class="card" style="--c:var(--saffron)">
+        <h4><span class="ic">⚡</span><span data-en="Bill Payments & Recharge" data-ta="கட்டணம் செலுத்துதல் & ரீசார்ஜ்"></span></h4>
+        <ul>
+          <li data-en="EB (Electricity) Bill Payment" data-ta="மின் கட்டணம் (EB Bill)"></li>
+          <li data-en="Mobile recharge – Airtel, Jio, BSNL, Vi" data-ta="செல்போன் ரீசார்ஜ் – Airtel, Jio, BSNL, Vi"></li>
+          <li data-en="DTH recharge" data-ta="DTH ரீசார்ஜ்"></li>
+          <li data-en="LIC Premium payment" data-ta="LIC பிரீமியம் செலுத்துதல்"></li>
+          <li data-en="Other bill payments" data-ta="பிற கட்டணங்கள் செலுத்துதல்"></li>
+        </ul>
+      </div>
+
+      <!-- 6. Money -->
+      <div class="card" style="--c:#6a1b9a">
+        <h4><span class="ic">💸</span><span data-en="Banking & Money Transfer" data-ta="வங்கி & பணப் பரிமாற்றம்"></span></h4>
+        <ul>
+          <li data-en="Money transfer to all banks" data-ta="அனைத்து வங்கி பணப் பரிமாற்றம்"></li>
+          <li data-en="Aadhaar cash withdrawal (DigiPay / AePS)" data-ta="ஆதார் மூலம் பணம் எடுத்தல் (DigiPay)"></li>
+          <li data-en="100-day work wages & OAP pension withdrawal" data-ta="100 நாள் வேலை, OAP பென்ஷன் பணம் எடுத்தல்"></li>
+          <li data-en="PF money withdrawal" data-ta="PF பணம் எடுத்தல்"></li>
+          <li data-en="Balance enquiry & mini statement" data-ta="இருப்பு விசாரணை & மினி ஸ்டேட்மென்ட்"></li>
+        </ul>
+      </div>
+
+      <!-- 7. Tickets -->
+      <div class="card" style="--c:#0277bd">
+        <h4><span class="ic">🎫</span><span data-en="Ticket Booking" data-ta="டிக்கெட் முன்பதிவு"></span></h4>
+        <ul>
+          <li data-en="Train tickets (IRCTC)" data-ta="ரயில் டிக்கெட் (IRCTC)"></li>
+          <li data-en="Bus tickets" data-ta="பஸ் டிக்கெட்"></li>
+          <li data-en="Flight tickets" data-ta="விமான டிக்கெட்"></li>
+          <li data-en="Tatkal booking" data-ta="தட்கல் முன்பதிவு"></li>
+        </ul>
+      </div>
+
+      <!-- 8. Jobs & business -->
+      <div class="card" style="--c:#2e7d32">
+        <h4><span class="ic">💼</span><span data-en="Jobs, Business & Schemes" data-ta="வேலை, வணிகம் & திட்டங்கள்"></span></h4>
+        <ul>
+          <li data-en="Employment registration / renewal" data-ta="வேலைவாய்ப்பு பதிவு / புதுப்பித்தல்"></li>
+          <li data-en="Online job applications" data-ta="வேலை விண்ணப்பம் (ஆன்லைன்)"></li>
+          <li data-en="Exam & college application forms" data-ta="தேர்வு & கல்லூரி விண்ணப்பங்கள்"></li>
+          <li data-en="GST registration & return filing" data-ta="GST பதிவு / ரிட்டன் ஃபைலிங்"></li>
+          <li data-en="e-Shram card" data-ta="இ-ஷ்ரம் அட்டை"></li>
+          <li data-en="Government scheme applications" data-ta="அரசு திட்ட விண்ணப்பங்கள்"></li>
+        </ul>
+      </div>
+
+      <!-- 9. Xerox -->
+      <div class="card" style="--c:#455a64">
+        <h4><span class="ic">🖨️</span><span data-en="Xerox, Print & Office Work" data-ta="ஜெராக்ஸ், பிரிண்ட் & அலுவலக வேலை"></span></h4>
+        <ul>
+          <li data-en="Xerox (black & white)" data-ta="ஜெராக்ஸ்"></li>
+          <li data-en="Colour xerox" data-ta="கலர் ஜெராக்ஸ்"></li>
+          <li data-en="Printouts from phone / email" data-ta="போன் / இமெயில் பிரிண்ட் அவுட்"></li>
+          <li data-en="Scanning" data-ta="ஸ்கேனிங்"></li>
+          <li data-en="Lamination" data-ta="லேமினேஷன்"></li>
+          <li data-en="Spiral binding" data-ta="ஸ்பைரல் பைண்டிங்"></li>
+          <li data-en="MS Office typing (Word, Excel)" data-ta="MS Office டைப்பிங் (Word, Excel)"></li>
+        </ul>
+      </div>
+
+      <!-- 10. Stationery -->
+      <div class="card" style="--c:#d81b60">
+        <h4><span class="ic">✏️</span><span data-en="Stationery" data-ta="ஸ்டேஷனரி பொருட்கள்"></span></h4>
+        <ul>
+          <li data-en="Notebooks & long size notes" data-ta="நோட்டுப் புத்தகங்கள்"></li>
+          <li data-en="Pens, pencils, erasers" data-ta="பேனா, பென்சில், ரப்பர்"></li>
+          <li data-en="Geometry box & scales" data-ta="ஜியோமெட்ரி பாக்ஸ் & ஸ்கேல்"></li>
+          <li data-en="Chart paper & project materials" data-ta="சார்ட் பேப்பர் & ப்ராஜெக்ட் பொருட்கள்"></li>
+          <li data-en="Files, folders & covers" data-ta="ஃபைல், ஃபோல்டர் & கவர்கள்"></li>
+          <li data-en="Gift items & chocolates" data-ta="பரிசுப் பொருட்கள் & சாக்லேட்"></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="az" data-en="⭐ A–Z Services — if it's online, we can do it! Call or WhatsApp to ask." data-ta="⭐ A–Z சர்வீஸ் — ஆன்லைனில் எது இருந்தாலும் செய்து தருவோம்! அழைக்கவும் / WhatsApp செய்யவும்."></div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="why">
+  <div class="wrap">
+    <div class="title"><h3 data-en="Why Students Corner?" data-ta="ஏன் ஸ்டூடண்ட்ஸ் கார்னர்?"></h3><div class="bar"></div></div>
+    <div class="why-grid">
+      <div><div class="e">🏛️</div><b data-en="Govt. Approved" data-ta="அரசு அங்கீகாரம்"></b><span data-en="Authorised TNeGA e-Sevai & CSC" data-ta="அங்கீகரிக்கப்பட்ட இ-சேவை & CSC"></span></div>
+      <div><div class="e">⚡</div><b data-en="Quick Service" data-ta="விரைவான சேவை"></b><span data-en="Most work done while you wait" data-ta="பெரும்பாலான வேலை உடனே முடியும்"></span></div>
+      <div><div class="e">🤝</div><b data-en="Friendly Help" data-ta="அன்பான உதவி"></b><span data-en="We guide you on every document" data-ta="ஒவ்வொரு ஆவணத்திற்கும் வழிகாட்டுவோம்"></span></div>
+      <div><div class="e">💰</div><b data-en="Fair Charges" data-ta="நியாயமான கட்டணம்"></b><span data-en="Govt. fee + small service charge" data-ta="அரசு கட்டணம் + குறைந்த சேவை கட்டணம்"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="title"><h3 data-en="Our Shop" data-ta="எங்கள் கடை"></h3><div class="bar"></div></div>
+    <div class="gallery">
+      <figure><img src="images/shop-front.jpg" alt="Shop front" loading="lazy"><figcaption data-en="Shop front" data-ta="கடையின் முன்புறம்"></figcaption></figure>
+      <figure><img src="images/street-view.jpg" alt="Street view" loading="lazy"><figcaption data-en="Easy to find on Mudangiyar Road" data-ta="முடங்கியார் ரோட்டில் எளிதாக காணலாம்"></figcaption></figure>
+      <figure><img src="images/inside.jpg" alt="Inside the shop" loading="lazy"><figcaption data-en="Computers & printers" data-ta="கணினி & பிரிண்டர்கள்"></figcaption></figure>
+      <figure><img src="images/service-desk.jpg" alt="Service desk" loading="lazy"><figcaption data-en="Online service desk" data-ta="ஆன்லைன் சேவை மேசை"></figcaption></figure>
+      <figure><img src="images/services-board.jpg" alt="Services board" loading="lazy"><figcaption data-en="Our services board" data-ta="எங்கள் சேவைப் பலகை"></figcaption></figure>
+      <figure><img src="images/signboard.jpg" alt="Signboard" loading="lazy"><figcaption data-en="e-Sevai signboard" data-ta="இ-சேவை பலகை"></figcaption></figure>
+      <figure><img src="images/csc-board.jpg" alt="CSC and TNeGA board" loading="lazy"><figcaption data-en="CSC & TNeGA authorisation" data-ta="CSC & TNeGA அங்கீகாரம்"></figcaption></figure>
+      <figure><img src="images/night-view.jpg" alt="Shop at night" loading="lazy"><figcaption data-en="Open till evening" data-ta="மாலை வரை திறந்திருக்கும்"></figcaption></figure>
+    </div>
+  </div>
+</section>
+<div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lbImg" alt=""></div>
+
+<!-- ================= ABOUT / IDs ================= -->
+<section id="about" style="background:#fff">
+  <div class="wrap about-grid">
+    <img src="images/csc-board.jpg" alt="CSC and TNeGA e-Sevai authorisation board">
+    <div class="idbox">
+      <h3 style="color:var(--navy)" data-en="About Us" data-ta="எங்களைப் பற்றி"></h3>
+      <p style="color:var(--muted);margin-top:6px" data-en="Students Corner is a government-approved e-Sevai centre (Tamil Nadu e-Governance Agency) and Common Services Centre (CSC – Digital India) in Rajapalayam, along with a xerox and stationery shop for students and families." data-ta="ஸ்டூடண்ட்ஸ் கார்னர் — இராஜபாளையத்தில் உள்ள அரசு அங்கீகாரம் பெற்ற இ-சேவை மையம் (தமிழ்நாடு மின் ஆளுமை முகமை) மற்றும் பொது சேவை மையம் (CSC – டிஜிட்டல் இந்தியா). மாணவர்களுக்கும் குடும்பங்களுக்கும் ஜெராக்ஸ் & ஸ்டேஷனரி கடையும் உள்ளது."></p>
+      <table>
+        <tr><td data-en="Proprietor" data-ta="உரிமையாளர் பெயர்"></td><td data-en="S. Girijarani" data-ta="எஸ். கிரிஜாராணி"></td></tr>
+        <tr><td data-en="e-Sevai Centre No." data-ta="இ-சேவை மைய எண்"></td><td>SPV0301VNR</td></tr>
+        <tr><td>CSC ID</td><td>616362270018</td></tr>
+        <tr><td data-en="Authorised by" data-ta="அங்கீகாரம்"></td><td>TNeGA • CSC (Digital India)</td></tr>
+        <tr><td data-en="e-Sevai toll-free helpline" data-ta="இ-சேவை கட்டணமில்லா எண்"></td><td><a href="tel:18004256000">1800 425 6000</a></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="title"><h3 data-en="Visit or Contact Us" data-ta="எங்களை அணுகவும்"></h3><p data-en="We're happy to help" data-ta="உதவ காத்திருக்கிறோம்"></p></div>
+    <div class="contact-grid">
+      <div class="info">
+        <div class="row"><span class="e">📍</span><div><b data-en="Address" data-ta="முகவரி"></b>
+          <span data-en="Students Corner, L57A, Thiruvalluvar Nagar, Mudangiyar Road, Rajapalayam – 626 117, Virudhunagar District, Tamil Nadu" data-ta="ஸ்டூடண்ட்ஸ் கார்னர், L57A, திருவள்ளுவர் நகர், முடங்கியார் ரோடு, இராஜபாளையம் – 626 117, விருதுநகர் மாவட்டம், தமிழ்நாடு"></span></div></div>
+        <div class="row"><span class="e">📞</span><div><b data-en="Phone / WhatsApp" data-ta="தொலைபேசி / WhatsApp"></b><a href="tel:+919363488774">+91 93634 88774</a></div></div>
+        <div class="row"><span class="e">🆓</span><div><b data-en="e-Sevai Toll-free" data-ta="இ-சேவை கட்டணமில்லா எண்"></b><a href="tel:18004256000">1800 425 6000</a></div></div>
+        <div class="cta">
+          <a class="btn btn-call" href="tel:+919363488774" data-en="📞 Call Now" data-ta="📞 இப்போது அழைக்க"></a>
+          <a class="btn btn-wa" href="https://wa.me/919363488774?text=Hello%20Students%20Corner" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="btn btn-map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Student+Corner+L57A+Thiruvalluvar+Nagar+Mudangiyar+Road+Rajapalayam+626117" data-en="📍 Get Directions" data-ta="📍 வழி காட்டு"></a>
+        </div>
+      </div>
+      <div class="map">
+        <!-- Free Google Maps embed (no API key needed) -->
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Students Corner location"
+          src="https://www.google.com/maps?q=Student+Corner,+L57A+Thiruvalluvar+Nagar,+Mudangiyar+Road,+Rajapalayam,+Tamil+Nadu+626117&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <b>Students Corner</b> — <span data-en="e-Sevai • CSC • Xerox & Stationery, Rajapalayam" data-ta="இ-சேவை • CSC • ஜெராக்ஸ் & ஸ்டேஷனரி, இராஜபாளையம்"></span><br>
+  © <span id="yr"></span> Students Corner. <span data-en="Online services subject to government portal availability." data-ta="ஆன்லைன் சேவைகள் அரசு இணையதள நிலையைப் பொறுத்தது."></span>
+</footer>
+
+<!-- ================= FLOATING CALL + WHATSAPP ================= -->
+<div class="float">
+  <a class="f-wa" href="https://wa.me/919363488774?text=Hello%20Students%20Corner" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+  <a class="f-call" href="tel:+919363488774" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+</div>
+
+<script>
+/* ---------- LANGUAGE SWITCH (Tamil <-> English) ---------- */
+let lang = 'ta';                       // default language: 'ta' or 'en'
+try { lang = localStorage.getItem('sc_lang') || 'ta'; } catch(e) {}
+
+function applyLang(){
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute(lang === 'ta' ? 'data-ta' : 'data-en');
+  });
+  document.body.classList.toggle('ta', lang === 'ta');
+  document.documentElement.lang = lang;
+  document.getElementById('langBtn').textContent = lang === 'ta' ? 'English' : 'தமிழ்';
+  document.getElementById('search').placeholder = lang === 'ta'
+      ? '🔍 தேடுக: ஆதார், மின் கட்டணம், டிக்கெட்…'
+      : '🔍 Search: Aadhaar, EB bill, ticket…';
+  filter();
+}
+function toggleLang(){
+  lang = lang === 'ta' ? 'en' : 'ta';
+  try { localStorage.setItem('sc_lang', lang); } catch(e) {}
+  applyLang();
+}
+
+/* ---------- SERVICE SEARCH (searches both languages) ---------- */
+function filter(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('#grid .card').forEach(card => {
+    const head = (card.querySelector('h4').innerText + ' ' +
+      [...card.querySelectorAll('h4 [data-en]')].map(e=>e.dataset.en+' '+e.dataset.ta).join(' ')).toLowerCase();
+    let any = false;
+    card.querySelectorAll('li').forEach(li => {
+      const hit = !q || head.includes(q) || (li.dataset.en + ' ' + li.dataset.ta).toLowerCase().includes(q);
+      li.classList.toggle('hide', !hit); if (hit) any = true;
+    });
+    card.classList.toggle('hide', !any);
+  });
+}
+document.getElementById('search').addEventListener('input', filter);
+
+/* ---------- PHOTO LIGHTBOX ---------- */
+document.querySelectorAll('.gallery img').forEach(img => img.addEventListener('click', () => {
+  document.getElementById('lbImg').src = img.src;
+  document.getElementById('lb').classList.add('open');
+}));
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+applyLang();
+</script>
+</body>
+</html>
